@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: the published manifest, network and discovery files conform to the MVP profile
+ok 1 - the published manifest, network and discovery files conform to the MVP profile
+  ---
+  duration_ms: 6.5515
+  type: 'test'
+  ...
+# Subtest: the actions match the manifest, the right descriptions and their effects
+ok 2 - the actions match the manifest, the right descriptions and their effects
+  ---
+  duration_ms: 1.354291
+  type: 'test'
+  ...
+# Subtest: each agent is offered only its own website tools
+ok 3 - each agent is offered only its own website tools
+  ---
+  duration_ms: 1.085958
+  type: 'test'
+  ...
+# Subtest: the read action runs as a tool and answers from the page
+ok 4 - the read action runs as a tool and answers from the page
+  ---
+  duration_ms: 41.831583
+  type: 'test'
+  ...
+# Each model call sends 6157 characters of system prompt and 2629 of tool definitions.
+# Subtest: add_memory writes to the shelf and the page, and refuses bad input without changing anything
+ok 5 - add_memory writes to the shelf and the page, and refuses bad input without changing anything
+  ---
+  duration_ms: 1.929625
+  type: 'test'
+  ...
+# Subtest: knit_reminder is offered only with a confirmation handler, and a decline changes nothing
+ok 6 - knit_reminder is offered only with a confirmation handler, and a decline changes nothing
+  ---
+  duration_ms: 0.7815
+  type: 'test'
+  ...
+# Subtest: a confirmed knit_reminder adds the reminder, refuses stale versions, and refuses bad times
+ok 7 - a confirmed knit_reminder adds the reminder, refuses stale versions, and refuses bad times
+  ---
+  duration_ms: 0.951208
+  type: 'test'
+  ...
+# Subtest: the page's own forms and buttons use the same operations and rules
+ok 8 - the page's own forms and buttons use the same operations and rules
+  ---
+  duration_ms: 0.415333
+  type: 'test'
+  ...
+# Subtest: each irreversible action has its own filled-in dialog words and review details
+ok 9 - each irreversible action has its own filled-in dialog words and review details
+  ---
+  duration_ms: 0.366792
+  type: 'test'
+  ...
+# Subtest: the action bridge shares only the public read and never a visitor's shelf
+ok 10 - the action bridge shares only the public read and never a visitor's shelf
+  ---
+  duration_ms: 0.412458
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.627084

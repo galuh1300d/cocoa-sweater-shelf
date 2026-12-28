@@ -1,0 +1,14 @@
+# Public HTTPS probe — 2026-12-28T02:17:53Z
+# https://galuh1300d.github.io/cocoa-sweater-shelf
+/ -> HTTP 200 access-control-allow-origin: *
+/agent-manifest.json -> HTTP 200 access-control-allow-origin: *
+/links.json -> HTTP 200 access-control-allow-origin: *
+/cocoa_shelf.network.json -> HTTP 200 access-control-allow-origin: *
+/agent-mcp.json -> HTTP 200 access-control-allow-origin: *
+/.well-known/nsdeploy.json -> HTTP 200 access-control-allow-origin: *
+/.well-known/nsdeploy-agent.json -> HTTP 200 access-control-allow-origin: *
+/bridge/action-bridge.html -> HTTP 200 access-control-allow-origin: *
+/bridge/agent-manifest.json -> HTTP 200 access-control-allow-origin: *
+/bridge/bridge-actions.js -> HTTP 200 access-control-allow-origin: *
+/runtime/index.js -> HTTP 200 access-control-allow-origin: *
+/site-actions.js -> HTTP 200 access-control-allow-origin: *

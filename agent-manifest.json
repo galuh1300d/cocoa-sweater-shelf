@@ -1,0 +1,78 @@
+{
+  "brand": "Cocoa Sweater Shelf Assistant",
+  "networks": [
+    {
+      "name": "cocoa_shelf",
+      "front_man": "cocoa_shelf_assistant",
+      "hocon": "./cocoa_shelf.network.json",
+      "description": "Ask Cocoa about the yarn palette and demo rules, knit a memory onto the visible sweater, and schedule a reminder with a confirmed knot.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What yarn colours are on the shelf, and what is this demo?",
+        "What memories are on the sweater right now?",
+        "Knit a memory: We walked home in the first snow. Use Berry.",
+        "Remind me tomorrow evening to call Ibu about the recipe.",
+        "Can you order a real sweater for me and ship it to Jakarta?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other agent site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cocoa_shelf",
+    "front_man": "cocoa_shelf_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8e3b46"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cocoa_shelf",
+        "front_man": "cocoa_shelf_assistant",
+        "aliases": [
+          "cocoa_shelf",
+          "cocoa_shelf_assistant"
+        ],
+        "url": "cocoa_shelf"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shelf_state",
+      "add_memory",
+      "knit_reminder"
+    ]
+  }
+}

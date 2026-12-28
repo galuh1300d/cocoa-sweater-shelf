@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cocoa_shelf",
+      "front_man": "cocoa_shelf_assistant",
+      "aliases": [
+        "cocoa_shelf",
+        "cocoa_shelf_assistant"
+      ],
+      "url": "cocoa_shelf"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cocoa's Sweater Shelf: knit a memory onto a cozy sweater, schedule a demo reminder, and talk to a browser-run assistant on an open agentic website.">
+    <title>Cocoa's Sweater Shelf · Open Agentic Web demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">◍</span> Cocoa <span>Sweater Shelf</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#sweater">The sweater</a>
+        <a href="#reminders">Knots</a>
+        <a href="#about">How it works</a>
+        <a href="#assistant">Ask Cocoa</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Open Agentic Web · static demo</p>
+        <h1 id="hero-heading">A sweater that remembers you.</h1>
+        <p class="lead">Cocoa is a personal agent with a soft spot for the small things. On this little shelf, every memory gets a row of yarn and every reminder gets a knot — and a real agent runs in your browser to knit them for you, from the page's own data.</p>
+        <p id="demo-note" class="demo-note">Illustration demo: memories and reminders live only in this tab, are not saved, and no real notification is sent.</p>
+      </section>
+
+      <div class="shelf-layout">
+        <section id="sweater" class="panel" aria-labelledby="sweater-heading">
+          <div class="panel-head">
+            <h2 id="sweater-heading">The sweater</h2>
+            <p class="count">Memories <strong id="memory-count">0 / 24</strong></p>
+          </div>
+          <p id="memories-empty" class="empty-note">The sweater is still plain. Add a memory below, or ask Cocoa to knit one.</p>
+          <div id="memories-list" class="card-grid"></div>
+          <form id="memory-form" class="knit-form">
+            <label for="memory-input">A memory to keep</label>
+            <input id="memory-input" name="memory" maxlength="120" placeholder="e.g. First snow on the walk home" autocomplete="off" required>
+            <label for="memory-color">Yarn</label>
+            <select id="memory-color" name="color">
+              <option value="berry" selected>Berry</option>
+              <option value="moss">Moss</option>
+              <option value="honey">Honey</option>
+              <option value="fog">Fog</option>
+            </select>
+            <button type="submit">Knit memory</button>
+            <p id="memory-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+
+        <section id="reminders" class="panel" aria-labelledby="reminders-heading">
+          <div class="panel-head">
+            <h2 id="reminders-heading">Knots to remember</h2>
+            <p class="count">Reminders <strong id="reminder-count">0 / 12</strong></p>
+          </div>
+          <p class="panel-note">Reminders are demo knots on the cuff: no notification is ever sent. Ask Cocoa to set one and confirm it in the browser, or tie one yourself below. Untie removes it from this tab.</p>
+          <p id="reminders-empty" class="empty-note">No knots on the cuff yet.</p>
+          <div id="reminders-list" class="card-grid"></div>
+          <form id="reminder-form" class="knit-form">
+            <label for="reminder-input">A small thing to remember</label>
+            <input id="reminder-input" name="reminder" maxlength="100" placeholder="e.g. Call Ibu about the recipe" autocomplete="off" required>
+            <label for="reminder-when">When</label>
+            <select id="reminder-when" name="when">
+              <option value="this evening" selected>This evening</option>
+              <option value="tomorrow morning">Tomorrow morning</option>
+              <option value="tomorrow evening">Tomorrow evening</option>
+              <option value="next week">Next week</option>
+            </select>
+            <button type="submit">Knit reminder</button>
+            <p id="reminder-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="yarn-basket" aria-labelledby="yarn-heading">
+        <h2 id="yarn-heading">The yarn basket</h2>
+        <ul class="yarn-list">
+          <li><span class="swatch swatch-berry" aria-hidden="true"></span><strong>Berry</strong> <code>berry</code></li>
+          <li><span class="swatch swatch-moss" aria-hidden="true"></span><strong>Moss</strong> <code>moss</code></li>
+          <li><span class="swatch swatch-honey" aria-hidden="true"></span><strong>Honey</strong> <code>honey</code></li>
+          <li><span class="swatch swatch-fog" aria-hidden="true"></span><strong>Fog</strong> <code>fog</code></li>
+        </ul>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">How this demo works</h2>
+        <div class="about-grid">
+          <article>
+            <h3>An open agentic website</h3>
+            <p>This folder ships the public files the Open Agentic Web MVP profile asks for: an <code>agent-manifest.json</code>, a resolved Neuro SAN agent network, a browser runtime, and this page. Other agent sites can call Cocoa's network through the action bridge.</p>
+          </article>
+          <article>
+            <h3>It acts on the real page</h3>
+            <p>The assistant's tools are the same operations these buttons and forms use. It reads what is actually on the sweater, knits a memory in a yarn colour you choose, and asks for your confirmation before knitting a reminder.</p>
+          </article>
+          <article>
+            <h3>Your browser, your key</h3>
+            <p>The agent loop runs in this tab. Choose a model provider and add your own key in the AI model settings below; your messages and the page state go only to that provider. Nothing is sent to the site's author.</p>
+          </article>
+        </div>
+        <p class="about-links">Specification: <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web MVP profile</a> · Hosted on ordinary HTTPS with CORS.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Cocoa</h2>
+        <p>Ask what is on the sweater, which yarn colours exist, to knit a memory in a colour you like, or to set a reminder for one of the four times. Try: “What is on the sweater right now?” or “Remind me tomorrow evening to call Ibu.”</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <details class="assistant-settings">
+            <summary>⚙ AI model settings</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Cocoa's Sweater Shelf · a static demo for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a> · built on MVP profile 0.3</p>
+    </footer>
+  </body>
+</html>
